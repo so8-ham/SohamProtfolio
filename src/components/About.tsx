@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Code2, Database, Brain, Wrench } from "lucide-react";
+import profileImg from "@/assets/soham-profile.png";
 
 const skills = [
   { name: "JavaScript / TypeScript", level: 90 },
@@ -49,11 +50,15 @@ const About = () => {
             <div className="relative group">
               <div className="absolute inset-0 bg-gradient-primary rounded-3xl blur-2xl opacity-50 group-hover:opacity-80 transition-smooth animate-glow-pulse" />
               <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-3xl glass overflow-hidden gradient-border">
-                <div className="absolute inset-0 bg-gradient-primary opacity-20" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-8xl md:text-9xl font-bold gradient-text">SM</span>
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-smooth" />
+                <img
+                  src={profileImg}
+                  alt="Soham Mandal — Full Stack Developer & AI Enthusiast"
+                  loading="lazy"
+                  width={640}
+                  height={640}
+                  className="absolute inset-0 h-full w-full object-cover group-hover:scale-110 transition-smooth duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
               </div>
               {/* Floating tags */}
               <div className="absolute -top-4 -right-4 glass px-3 py-1.5 rounded-full text-xs font-mono animate-float">

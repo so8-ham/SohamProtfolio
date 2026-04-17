@@ -1,8 +1,14 @@
 import { useState } from "react";
-import { Github, ExternalLink, X } from "lucide-react";
+import { Github, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import imgConnectx from "@/assets/project-connectx.jpg";
+import imgHazard from "@/assets/project-hazardshield.jpg";
+import imgStay from "@/assets/project-staygenoe.jpg";
+import imgBanking from "@/assets/project-banking.jpg";
+import imgIpl from "@/assets/project-ipl.jpg";
+import imgGold from "@/assets/project-gold.jpg";
 
 type Project = {
   id: string;
@@ -12,6 +18,7 @@ type Project = {
   description: string;
   tech: string[];
   link: string;
+  image: string;
   highlights: string[];
 };
 
