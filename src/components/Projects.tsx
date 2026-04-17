@@ -1,8 +1,14 @@
 import { useState } from "react";
-import { Github, ExternalLink, X } from "lucide-react";
+import { Github, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import imgConnectx from "@/assets/project-connectx.jpg";
+import imgHazard from "@/assets/project-hazardshield.jpg";
+import imgStay from "@/assets/project-staygenoe.jpg";
+import imgBanking from "@/assets/project-banking.jpg";
+import imgIpl from "@/assets/project-ipl.jpg";
+import imgGold from "@/assets/project-gold.jpg";
 
 type Project = {
   id: string;
@@ -12,6 +18,7 @@ type Project = {
   description: string;
   tech: string[];
   link: string;
+  image: string;
   highlights: string[];
 };
 
@@ -25,6 +32,7 @@ const projects: Project[] = [
       "ConnectX is a full-stack, LinkedIn-inspired professional networking platform built with the MERN stack (Next.js, React, Node.js, Express, MongoDB). Features include user authentication, rich profiles, dynamic post feeds, connection workflows, and auto-generated PDF resumes.",
     tech: ["Next.js", "React", "Node.js", "Express", "MongoDB"],
     link: "https://github.com/so8-ham/ConnectX",
+    image: imgConnectx,
     highlights: [
       "User authentication & rich profile management",
       "Dynamic post feeds with real-time updates",
@@ -41,6 +49,7 @@ const projects: Project[] = [
       "HazardShield is a full-stack, role-based web application designed to streamline the end-to-end lifecycle of disaster hazard mitigation and recovery proposals — from submission and democratic voting through to financial disbursement and real-time notifications. A decentralized governance tool that digitizes a slow, opaque, paper-heavy bureaucratic process into a transparent, auditable, and efficient workflow.",
     tech: ["MERN", "MongoDB", "Express", "React", "Node.js"],
     link: "https://github.com/so8-ham/Hazard-Mitigation-Recovery",
+    image: imgHazard,
     highlights: [
       "Role-based access (Local & Main Administrators)",
       "Democratic majority-rule voting system",
@@ -57,6 +66,7 @@ const projects: Project[] = [
       "A fully functional and secure Personal Profile Application built with modern web technologies and AI integration. Users can create, manage, and personalize profiles while leveraging AI-powered features for smart insights and automation. Security, scalability, and clean architecture are core priorities.",
     tech: ["Node.js", "Express", "MongoDB", "Passport.js", "EJS"],
     link: "https://github.com/so8-ham/StayGenoe",
+    image: imgStay,
     highlights: [
       "Passport.js authentication",
       "AI-powered insights & automation",
@@ -73,6 +83,7 @@ const projects: Project[] = [
       "A RESTful banking system API built with Node.js, Express.js, and MongoDB. This application provides essential banking functionalities including user authentication, account management, and transaction processing.",
     tech: ["Node.js", "Express", "MongoDB", "REST API"],
     link: "https://github.com/so8-ham/Banking-System_Backend",
+    image: imgBanking,
     highlights: [
       "User authentication & authorization",
       "Account management endpoints",
@@ -89,6 +100,7 @@ const projects: Project[] = [
       "A Jupyter notebook containing comprehensive exploratory data analysis (EDA) of Indian Premier League (IPL) cricket matches, providing statistical insights and visualizations of team and player performances across multiple seasons.",
     tech: ["Python", "Pandas", "Matplotlib", "Jupyter"],
     link: "https://github.com/so8-ham/IPL",
+    image: imgIpl,
     highlights: [
       "Multi-season EDA across teams & players",
       "Statistical performance metrics",
@@ -105,6 +117,7 @@ const projects: Project[] = [
       "A data processing project analyzing global gold price datasets using Pandas, Matplotlib, and Seaborn. Explores historical price trends, volatility, and visual storytelling around the precious metals market.",
     tech: ["Python", "Pandas", "Matplotlib", "Seaborn"],
     link: "https://github.com/so8-ham/Global-Gold-Price-Dataset-",
+    image: imgGold,
     highlights: [
       "Historical price trend analysis",
       "Data cleaning & transformation pipeline",
@@ -167,13 +180,16 @@ const Projects = () => {
               style={{ animationDelay: `${i * 80}ms` }}
             >
               {/* Visual header */}
-              <div className="relative h-44 overflow-hidden bg-gradient-primary">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/40 via-transparent to-secondary/40" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="font-mono text-5xl font-bold text-primary-foreground/90 group-hover:scale-110 transition-smooth">
-                    {p.name.slice(0, 2).toUpperCase()}
-                  </span>
-                </div>
+              <div className="relative h-44 overflow-hidden bg-muted">
+                <img
+                  src={p.image}
+                  alt={`${p.name} — ${p.tagline}`}
+                  loading="lazy"
+                  width={800}
+                  height={512}
+                  className="absolute inset-0 h-full w-full object-cover group-hover:scale-110 transition-smooth duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
                 <div className="absolute top-3 right-3">
                   <Badge variant="secondary" className="glass border-0 text-xs uppercase">
                     {p.category}
