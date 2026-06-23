@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowDown, Download, Github, Linkedin, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ParticleBackground from "./ParticleBackground";
+import resumeAsset from "@/assets/resume.pdf.asset.json";
 
 const titles = [
   "Full Stack Developer",
@@ -10,7 +11,7 @@ const titles = [
   "Problem Solver",
 ];
 
-const RESUME_URL = "https://drive.google.com/file/d/1V65RG0Z6Q5RNuDdeMHcsFjQsbg_vzKhh/view?usp=drive_link";
+const RESUME_URL = resumeAsset.url;
 
 const Hero = () => {
   const [name, setName] = useState("");

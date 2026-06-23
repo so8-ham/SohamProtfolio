@@ -4,10 +4,15 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import imgConnectx from "@/assets/project-connectx.jpg";
-import imgStay from "@/assets/project-staygenoe.jpg";
-import imgHireheaven from "@/assets/project-hireheaven.jpg";
-import imgMetamind from "@/assets/project-metamind.jpg";
-import imgNexmeet from "@/assets/project-nexmeet.jpg";
+import imgStayAsset from "@/assets/project-staygenoe.png.asset.json";
+import imgHireheavenAsset from "@/assets/project-hireheaven.png.asset.json";
+import imgMetamindAsset from "@/assets/project-metamind.png.asset.json";
+import imgNexmeetAsset from "@/assets/project-nexmeet.png.asset.json";
+
+const imgStay = imgStayAsset.url;
+const imgHireheaven = imgHireheavenAsset.url;
+const imgMetamind = imgMetamindAsset.url;
+const imgNexmeet = imgNexmeetAsset.url;
 
 type Project = {
   id: string;
