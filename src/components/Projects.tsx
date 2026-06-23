@@ -4,25 +4,77 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import imgConnectx from "@/assets/project-connectx.jpg";
-import imgHazard from "@/assets/project-hazardshield.jpg";
 import imgStay from "@/assets/project-staygenoe.jpg";
-import imgBanking from "@/assets/project-banking.jpg";
-import imgIpl from "@/assets/project-ipl.jpg";
-import imgGold from "@/assets/project-gold.jpg";
+import imgHireheaven from "@/assets/project-hireheaven.jpg";
+import imgMetamind from "@/assets/project-metamind.jpg";
+import imgNexmeet from "@/assets/project-nexmeet.jpg";
 
 type Project = {
   id: string;
   name: string;
-  category: "fullstack" | "backend" | "data";
+  category: "fullstack" | "ai";
   tagline: string;
   description: string;
   tech: string[];
   link: string;
+  liveLink?: string;
   image: string;
   highlights: string[];
 };
 
 const projects: Project[] = [
+  {
+    id: "hireheaven",
+    name: "HireHeaven",
+    category: "fullstack",
+    tagline: "Microservices job portal with AI career tools",
+    description:
+      "HireHeaven is a full-stack job portal built with a microservices architecture. Job seekers can browse roles, manage profiles, apply with resumes, and use AI-powered career tools. Recruiters can post companies and jobs, review applications, and manage hiring pipelines. Premium features are unlocked through Razorpay subscriptions.",
+    tech: ["Microservices", "Node.js", "React", "MongoDB", "Razorpay"],
+    link: "https://github.com/so8-ham/HireHeaven",
+    image: imgHireheaven,
+    highlights: [
+      "Microservices architecture for scalability",
+      "AI-powered career tools for job seekers",
+      "Recruiter dashboards & hiring pipelines",
+      "Razorpay-powered premium subscriptions",
+    ],
+  },
+  {
+    id: "metamind",
+    name: "MetaMind",
+    category: "ai",
+    tagline: "Fully functional AI chatbot with JWT auth",
+    description:
+      "MetaMind is a fully functional AI chatbot application with secure JWT-based authentication. Users can register, log in, and chat with an AI assistant in real time through a clean, responsive interface.",
+    tech: ["React", "Node.js", "JWT", "AI", "Vercel"],
+    link: "https://github.com/so8-ham/Metamind",
+    liveLink: "https://metamind-98ly.vercel.app",
+    image: imgMetamind,
+    highlights: [
+      "Secure JWT authentication flow",
+      "Real-time AI chat interface",
+      "Persistent conversation history",
+      "Deployed on Vercel",
+    ],
+  },
+  {
+    id: "nexmeet",
+    name: "NexMeet",
+    category: "fullstack",
+    tagline: "Real-time MERN + WebRTC video conferencing",
+    description:
+      "A full-stack, real-time video conferencing application built using the MERN stack and WebRTC. This platform allows users to host and join video meetings with real-time chat functionality, secure authentication, and a sleek user interface.",
+    tech: ["MERN", "WebRTC", "Socket.io", "React", "Node.js"],
+    link: "https://github.com/so8-ham/NexMeet",
+    image: imgNexmeet,
+    highlights: [
+      "Peer-to-peer video calls via WebRTC",
+      "Real-time in-meeting chat",
+      "Secure authentication & meeting rooms",
+      "Sleek, responsive UI",
+    ],
+  },
   {
     id: "connectx",
     name: "ConnectX",
@@ -38,23 +90,6 @@ const projects: Project[] = [
       "Dynamic post feeds with real-time updates",
       "Connection workflows similar to LinkedIn",
       "Auto-generated PDF resume export",
-    ],
-  },
-  {
-    id: "hazardshield",
-    name: "HazardShield",
-    category: "fullstack",
-    tagline: "Disaster mitigation & recovery governance platform",
-    description:
-      "HazardShield is a full-stack, role-based web application designed to streamline the end-to-end lifecycle of disaster hazard mitigation and recovery proposals — from submission and democratic voting through to financial disbursement and real-time notifications. A decentralized governance tool that digitizes a slow, opaque, paper-heavy bureaucratic process into a transparent, auditable, and efficient workflow.",
-    tech: ["MERN", "MongoDB", "Express", "React", "Node.js"],
-    link: "https://github.com/so8-ham/Hazard-Mitigation-Recovery",
-    image: imgHazard,
-    highlights: [
-      "Role-based access (Local & Main Administrators)",
-      "Democratic majority-rule voting system",
-      "Transparent fund disbursement workflow",
-      "Real-time notifications & audit trail",
     ],
   },
   {
@@ -74,64 +109,12 @@ const projects: Project[] = [
       "Clean architecture & secure design",
     ],
   },
-  {
-    id: "banking",
-    name: "Banking System",
-    category: "backend",
-    tagline: "RESTful banking API with secure transactions",
-    description:
-      "A RESTful banking system API built with Node.js, Express.js, and MongoDB. This application provides essential banking functionalities including user authentication, account management, and transaction processing.",
-    tech: ["Node.js", "Express", "MongoDB", "REST API"],
-    link: "https://github.com/so8-ham/Banking-System_Backend",
-    image: imgBanking,
-    highlights: [
-      "User authentication & authorization",
-      "Account management endpoints",
-      "Atomic transaction processing",
-      "RESTful architecture",
-    ],
-  },
-  {
-    id: "ipl",
-    name: "IPL Analysis",
-    category: "data",
-    tagline: "Comprehensive IPL cricket data analysis",
-    description:
-      "A Jupyter notebook containing comprehensive exploratory data analysis (EDA) of Indian Premier League (IPL) cricket matches, providing statistical insights and visualizations of team and player performances across multiple seasons.",
-    tech: ["Python", "Pandas", "Matplotlib", "Jupyter"],
-    link: "https://github.com/so8-ham/IPL",
-    image: imgIpl,
-    highlights: [
-      "Multi-season EDA across teams & players",
-      "Statistical performance metrics",
-      "Rich visualizations of match data",
-      "Insights into winning patterns",
-    ],
-  },
-  {
-    id: "gold",
-    name: "Global Gold Prices",
-    category: "data",
-    tagline: "Gold price dataset processing & visualization",
-    description:
-      "A data processing project analyzing global gold price datasets using Pandas, Matplotlib, and Seaborn. Explores historical price trends, volatility, and visual storytelling around the precious metals market.",
-    tech: ["Python", "Pandas", "Matplotlib", "Seaborn"],
-    link: "https://github.com/so8-ham/Global-Gold-Price-Dataset-",
-    image: imgGold,
-    highlights: [
-      "Historical price trend analysis",
-      "Data cleaning & transformation pipeline",
-      "Seaborn-powered visualizations",
-      "Insights into market volatility",
-    ],
-  },
 ];
 
 const filters = [
   { id: "all", label: "All" },
   { id: "fullstack", label: "Full Stack" },
-  { id: "backend", label: "Backend" },
-  { id: "data", label: "Data / AI" },
+  { id: "ai", label: "AI" },
 ];
 
 const Projects = () => {
@@ -150,7 +133,7 @@ const Projects = () => {
           </h2>
           <div className="h-1 w-20 bg-gradient-primary mx-auto rounded-full mb-8" />
           <p className="text-muted-foreground max-w-xl mx-auto">
-            A selection of projects spanning full-stack apps, backend APIs, and data analysis.
+            A selection of full-stack apps and AI-powered projects.
           </p>
         </div>
 
@@ -225,6 +208,13 @@ const Projects = () => {
                   >
                     Details
                   </Button>
+                  {p.liveLink && (
+                    <Button size="sm" variant="outline" asChild className="glass">
+                      <a href={p.liveLink} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} live demo`}>
+                        <ExternalLink className="h-4 w-4" />
+                      </a>
+                    </Button>
+                  )}
                   <Button size="sm" variant="outline" asChild className="glass">
                     <a href={p.link} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} GitHub`}>
                       <Github className="h-4 w-4" />
@@ -275,7 +265,7 @@ const Projects = () => {
                   </div>
                 </div>
 
-                <div className="flex gap-3 pt-2">
+                <div className="flex flex-wrap gap-3 pt-2">
                   <Button asChild className="bg-gradient-primary">
                     <a href={active.link} target="_blank" rel="noopener noreferrer">
                       <Github className="h-4 w-4 mr-2" />
@@ -283,6 +273,14 @@ const Projects = () => {
                       <ExternalLink className="h-3 w-3 ml-2" />
                     </a>
                   </Button>
+                  {active.liveLink && (
+                    <Button asChild variant="outline" className="glass">
+                      <a href={active.liveLink} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        Live Demo
+                      </a>
+                    </Button>
+                  )}
                 </div>
               </div>
             </>
