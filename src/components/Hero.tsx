@@ -109,7 +109,7 @@ const Hero = () => {
             asChild
             className="glass border-primary/30 hover:border-primary hover:bg-primary/10 transition-smooth"
           >
-            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" download="Soham_Mandal_Resume.pdf">
               <Download className="mr-2 h-4 w-4" />
               Resume
             </a>
