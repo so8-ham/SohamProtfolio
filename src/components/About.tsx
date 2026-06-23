@@ -7,14 +7,12 @@ const skills = [
   { name: "React / Next.js", level: 88 },
   { name: "Node.js / Express", level: 85 },
   { name: "MongoDB / SQL", level: 82 },
-  { name: "Python / Data Analysis", level: 80 },
-  { name: "AI / Machine Learning", level: 70 },
 ];
 
 const stacks = [
   { icon: Code2, title: "Frontend", items: ["React", "Next.js", "Tailwind", "EJS"] },
   { icon: Database, title: "Backend", items: ["Node.js", "Express", "MongoDB", "REST APIs"] },
-  { icon: Brain, title: "AI & Data", items: ["Python", "Pandas", "Matplotlib", "Seaborn"] },
+  { icon: Brain, title: "AI Integration", items: ["AI APIs", "Chatbots", "JWT Auth", "WebRTC"] },
   { icon: Wrench, title: "Tools", items: ["Git", "GitHub", "VS Code", "Postman"] },
 ];
 
@@ -78,12 +76,12 @@ const About = () => {
             <p className="text-muted-foreground text-lg leading-relaxed mb-6">
               I'm <span className="text-foreground font-semibold">Soham Mandal</span>, a Full Stack
               Developer & AI Enthusiast passionate about turning ideas into elegant, scalable digital
-              experiences. From building real-time MERN apps to diving into data with Python, I love
-              every layer of the stack.
+              experiences. From real-time MERN apps to AI-powered chatbots, I love every layer of the
+              stack.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-8">
-              When I'm not coding, you'll find me exploring new AI tools, analyzing datasets, or
-              contributing to side projects on GitHub.
+              When I'm not coding, you'll find me exploring new AI tools, building side projects, or
+              shipping new features on GitHub.
             </p>
 
             <div className="space-y-5">
